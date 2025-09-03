@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3f3f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="48" fill="#0f0f12"/>
+  <!-- Head -->
+  <circle cx="128" cy="140" r="84" fill="url(#g)"/>
+  <!-- Ears -->
+  <circle cx="78" cy="66" r="32" fill="#0b0b0e"/>
+  <circle cx="178" cy="66" r="32" fill="#0b0b0e"/>
+  <!-- Eye patches -->
+  <ellipse cx="94" cy="132" rx="26" ry="30" fill="#0b0b0e"/>
+  <ellipse cx="162" cy="132" rx="26" ry="30" fill="#0b0b0e"/>
+  <!-- Eyes -->
+  <circle cx="98" cy="132" r="8" fill="#0b0b0e"/>
+  <circle cx="158" cy="132" r="8" fill="#0b0b0e"/>
+  <!-- Eye highlights -->
+  <circle cx="101.5" cy="128.5" r="3" fill="#ffffff"/>
+  <circle cx="161.5" cy="128.5" r="3" fill="#ffffff"/>
+  <!-- Muzzle -->
+  <ellipse cx="128" cy="162" rx="40" ry="28" fill="#ededed"/>
+  <!-- Nose -->
+  <path d="M128 148c8 0 14 6 14 10s-6 8-14 8-14-4-14-8 6-10 14-10z" fill="#0b0b0e"/>
+  <!-- Smile -->
+  <path d="M100 170c6 8 16 12 28 12s22-4 28-12" fill="none" stroke="#0b0b0e" stroke-width="6" stroke-linecap="round"/>
+  <!-- Blush -->
+  <ellipse cx="88" cy="162" rx="10" ry="6" fill="#ff8aa1" opacity="0.25"/>
+  <ellipse cx="168" cy="162" rx="10" ry="6" fill="#ff8aa1" opacity="0.25"/>
+</svg>
+
