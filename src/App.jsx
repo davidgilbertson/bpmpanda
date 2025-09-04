@@ -3,15 +3,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 const STORAGE_KEY = 'bpmpanda_bpm'
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
 
-function useDebounced(value, delayMs) {
-  const [debounced, setDebounced] = useState(value)
-  useEffect(() => {
-    const t = setTimeout(() => setDebounced(value), delayMs)
-    return () => clearTimeout(t)
-  }, [value, delayMs])
-  return debounced
-}
-
 function readSavedBpm(defaultBpm) {
   const saved = localStorage.getItem(STORAGE_KEY)
   const parsed = saved ? parseInt(saved, 10) : NaN
@@ -98,6 +89,8 @@ export default function App() {
   const [maxBpm, setMaxBpm] = useState(() => Math.max(400, initialBpm))
   const [running, setRunning] = useState(false)
   const [tapTimes, setTapTimes] = useState([])
+  const [dragging, setDragging] = useState(false)
+  const [draftBpm, setDraftBpm] = useState(initialBpm)
   
 
   // persist BPM
@@ -105,9 +98,8 @@ export default function App() {
     localStorage.setItem(STORAGE_KEY, String(bpm))
   }, [bpm])
 
-  // Debounce BPM feeding the metronome while dragging
-  const debouncedBpm = useDebounced(bpm, 150)
-  useMetronome(running, debouncedBpm)
+  // Drive metronome directly from committed BPM
+  useMetronome(running, bpm)
 
   const setBpmExpand = useCallback((v) => {
     const next = Math.max(0, Math.round(v))
@@ -116,7 +108,21 @@ export default function App() {
     setBpm(next)
   }, [])
 
-  const handleSlider = (e) => setBpmExpand(Number(e.target.value))
+  const handleSliderChange = (e) => {
+    if (!dragging) return
+    setDraftBpm(Number(e.target.value))
+  }
+
+  const handleSliderPointerDown = () => setDragging(true)
+  const handleSliderPointerUp = (e) => {
+    setDragging(false)
+    setBpmExpand(Number(e.target.value))
+  }
+
+  // Keep draft in sync when bpm changes from other controls
+  useEffect(() => {
+    if (!dragging) setDraftBpm(bpm)
+  }, [bpm, dragging])
 
   const adjust = (delta) => () => setBpmExpand(bpm + delta)
 
@@ -162,7 +168,7 @@ export default function App() {
       <div className="panel">
         <div className="header">
           <div className="title">BPM Panda</div>
-          <div className="bpm-display" aria-live="polite">{bpm} BPM</div>
+          <div className="bpm-display" aria-live="polite">{dragging ? draftBpm : bpm} BPM</div>
         </div>
 
         <div className="slider-section">
@@ -171,8 +177,10 @@ export default function App() {
             min={minBpm}
             max={maxBpm}
             step="1"
-            value={bpm}
-            onChange={handleSlider}
+            value={dragging ? draftBpm : bpm}
+            onChange={handleSliderChange}
+            onPointerDown={handleSliderPointerDown}
+            onPointerUp={handleSliderPointerUp}
             aria-label="BPM"
           />
           <div className="ticks">
@@ -202,7 +210,7 @@ export default function App() {
         </div>
       </div>
     )
-  }, [bpm, running, adjust, handleSlider, onTap, minBpm, maxBpm])
+  }, [bpm, running, adjust, handleSliderChange, handleSliderPointerDown, handleSliderPointerUp, onTap, minBpm, maxBpm, dragging, draftBpm])
 
   return (
     <div className="app-root">
