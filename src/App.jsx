@@ -44,11 +44,13 @@ function useMetronome(active, bpm) {
     if (!ctx || !buf) return
     const scheduleAheadTime = 0.12 // seconds
     const increment = 60 / bpm // seconds per beat
+    const tailTrim = 0.67
     while (nextTimeRef.current < ctx.currentTime + scheduleAheadTime) {
       const src = ctx.createBufferSource()
       src.buffer = buf
       src.connect(ctx.destination)
       src.start(nextTimeRef.current)
+      src.stop(nextTimeRef.current + buf.duration * tailTrim)
       nextTimeRef.current += increment
     }
   }
