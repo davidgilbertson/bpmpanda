@@ -7,6 +7,8 @@ A tiny mobile‑first metronome web app built with Vite + React and deployed to 
 - Offline‑friendly via a lightweight service worker.
 
 Dev
+
 - `npm run dev`
+- `npm run check` formats files in place, lints the code, and builds the app.
 - `npm run build`
 - `npm run deploy`
