@@ -9,6 +9,6 @@ A tiny mobile‑first metronome web app built with Vite + React and deployed to 
 Dev
 
 - `npm run dev`
-- `npm run check` formats files in place, lints the code, and builds the app.
+- `npm run check` formats files in place and lints the code.
 - `npm run build`
 - `npm run deploy`

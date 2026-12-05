@@ -7,7 +7,7 @@
     "node": "26.x"
   },
   "scripts": {
-    "check": "npm run format && npm run lint && npm run build",
+    "check": "npm run format && npm run lint",
     "format": "prettier . --write --cache",
     "lint": "eslint . --cache",
     "dev": "vite",
